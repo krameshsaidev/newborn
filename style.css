@@ -1,0 +1,58 @@
+body{
+margin:0;
+font-family:Segoe UI;
+overflow:hidden;
+background:linear-gradient(#fff7fb,#cfe9ff);
+text-align:center;
+}
+
+.scene{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+animation:fade 2s;
+}
+
+.hidden{display:none;}
+
+h1{font-size:50px;color:#444;}
+p{font-size:24px;color:#666;margin-top:20px;}
+
+.cloud{position:absolute;width:250px;opacity:.85;}
+.c1{top:60px;left:-200px;animation:cloudMove 40s linear infinite;}
+.c2{top:120px;left:-300px;animation:cloudMove 55s linear infinite;}
+
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(2000px)}}
+
+.float{width:200px;animation:float 4s ease-in-out infinite;}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-25px)}100%{transform:translateY(0)}}
+
+.cradle{width:240px;animation:rock 3s ease-in-out infinite;}
+@keyframes rock{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+
+.balloon{position:absolute;width:120px;animation:balloonUp 10s linear infinite;}
+.b1{left:20%;}.b2{left:50%;}.b3{left:75%;}
+@keyframes balloonUp{from{bottom:-200px}to{bottom:120vh}}
+
+.reveal{background:radial-gradient(circle,#e3f2fd,#90caf9);}
+
+.final{
+font-size:85px;
+color:#1976d2;
+text-shadow:0 0 30px rgba(25,118,210,.7);
+animation:zoom 1.5s infinite alternate;
+}
+
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+.confetti{
+position:absolute;width:100%;height:100%;
+background-image:radial-gradient(#ffffff 3px, transparent 3px);
+background-size:40px 40px;
+animation:confettiFall 6s linear infinite;
+}
+
+@keyframes confettiFall{from{background-position:0 -100vh}to{background-position:0 100vh}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
